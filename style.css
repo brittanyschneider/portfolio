@@ -1,0 +1,116 @@
+:root {
+
+    /* Publication */
+
+    --page-width: 900px;
+    --page-height: 1200px;
+
+    /* Layout */
+
+    --page-padding: 2rem;
+    --viewer-gap: 2rem;
+
+    /* Navigation */
+
+    --navigation-size: 56px;
+
+}
+
+/* Document */
+
+body {
+    margin: 0;
+}
+
+/* Viewer */
+
+.viewer {
+    padding: 1rem;
+}
+
+#page-container {
+    display: flex;
+    justify-content: center;
+}
+
+/* Page */
+
+.page {
+    width: var(--page-width);
+    height: var(--page-height);
+
+    box-sizing: border-box;
+
+    padding: var(--page-padding);
+
+    overflow: hidden;
+
+    border: 1px solid #cccccc;
+
+    background: white;
+
+    position: relative;
+}
+
+/* Footer */
+
+.page-footer {
+    position: absolute;
+
+    bottom: 1rem;
+    left: 0;
+    right: 0;
+
+    text-align: center;
+}
+
+/* Navigation */
+
+.navigation {
+
+    position: fixed;
+
+    bottom: 1rem;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+    background: white;
+
+    padding: 0.5rem 1rem;
+
+    border: 1px solid #cccccc;
+}
+
+/* TOC */
+
+.table-of-contents {
+    padding: 1rem;
+}
+
+/* Printing */
+
+@media print {
+
+    .navigation {
+        display: none;
+    }
+
+    .table-of-contents {
+        display: none;
+    }
+
+    .viewer {
+        padding: 0;
+    }
+
+    .page {
+        border: none;
+        page-break-after: always;
+    }
+
+}
